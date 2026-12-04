@@ -1,4 +1,28 @@
 export const experiences = [
+    {
+    category: "Assistant",
+    title: "Course Assistant, Network Security",
+    org: "Laboratorium Sistem Terdistribusi STEI ITB",
+    period: "2026 - Present",
+    description:
+      "Taught computer network fundamentals to 120+ students in the course; Reviewed and graded Cisco Packet Tracer design and configuration, and also document deliverables from 120+ students; Wrote specification documents for lab activities, assignments, and projects.",
+  },
+  {
+    category: "Volunteer",
+    title: "Cyber Guardian ITB",
+    org: "Cyber Clinic ITB",
+    period: "2026",
+    description:
+      "Supported 10+ Indonesian UMKM in improving their cybersecurity resilience over one semester; Prepared educational cybersecurity materials to help UMKM recognize and avoid digital fraud.",
+  },
+    {
+    category: "Organization",
+    title: "IT Frontend Developer",
+    org: "SPARTA HMIF ITB 2025",
+    period: "2026",
+    description:
+      "Developed a front end web application used by 300+ users from STEI ITB.",
+  },
   {
     category: "Organization",
     title: "Visual Artist",

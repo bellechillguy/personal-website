@@ -32,7 +32,7 @@ export function AboutPanel() {
       <div class="order-2 w-[220px] justify-self-center md:w-[240px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:w-[260px] lg:self-center lg:justify-self-end">
         <PhotoCard
           src="/images/nisrina.webp"
-          caption="for whom the Belle tolls?"
+          caption="my picture"
           className="about-photo-card"
           rotate={-3}
           tone="accent"
@@ -41,7 +41,7 @@ export function AboutPanel() {
 
       <div class="order-3 w-full max-w-[576px] space-y-5 pl-1 md:w-[512px] lg:col-start-1 lg:row-start-2 lg:pt-9">
         <p class="text-justify text-[14px] leading-[24px] text-foreground/80 md:text-[16px] md:leading-[26px]">
-          Sup, everypony! I'm <strong class="font-semibold text-foreground">Nisrina</strong>, a
+          Hello, everyone! I'm <strong class="font-semibold text-foreground">Nisrina</strong>, a
           System & Information Technology student at ITB. Most of my projects sit somewhere between
           web development, backend infrastructure, and embedded hardware.
         </p>
