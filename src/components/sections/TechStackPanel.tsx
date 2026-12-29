@@ -14,16 +14,10 @@ export const TechStackPanel = component$(() => {
         >
           <div class="mb-4 flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="h-5 w-1.5 rounded-full bg-foreground/25" aria-hidden="true" />
-
               <h2 class="font-display text-[17px] font-bold tracking-tight text-foreground">
                 {cat.title}
               </h2>
             </div>
-
-            <span class="window-count-badge px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-foreground/55">
-              {cat.items.length} tools
-            </span>
           </div>
 
           <ul class="flex flex-wrap gap-2">

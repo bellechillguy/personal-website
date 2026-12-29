@@ -96,11 +96,6 @@ function inferCategory(title: string): string {
   return "Notes";
 }
 
-function estimateReadingMinutes(markdown: string): number {
-  const words = toPlainText(markdown).split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.ceil(words / 200));
-}
-
 const renderer = new marked.Renderer();
 const renderDefaultTable = renderer.table;
 
@@ -140,7 +135,6 @@ export interface BlogPost {
   excerpt: string;
   hasExplicitExcerpt: boolean;
   category: string;
-  readingMinutes: number;
   htmlContent: string;
 }
 
@@ -164,7 +158,6 @@ export async function getAllPosts(): Promise<BlogPost[]> {
       excerpt: data.excerpt || createExcerpt(normalizedContent),
       hasExplicitExcerpt,
       category: inferCategory(title),
-      readingMinutes: estimateReadingMinutes(normalizedContent),
       htmlContent,
     });
   }

@@ -1,7 +1,6 @@
 import { component$ } from "@builder.io/qwik";
-import { Link, type DocumentHead } from "@builder.io/qwik-city";
+import type { DocumentHead } from "@builder.io/qwik-city";
 import { PhotoCard } from "@/components/mac/PhotoCard";
-import { StickyNote } from "@/components/mac/StickyNote";
 
 export default component$(() => {
   return (
@@ -36,27 +35,8 @@ export default component$(() => {
             <strong class="desktop-copy font-bold">Networking</strong>,{" "}
             <strong class="desktop-copy font-bold">DevOps</strong>,{" "}
             <strong class="desktop-copy font-bold">Game Development</strong>, and{" "}
-            <strong class="desktop-copy font-bold">Design</strong>.
+            <strong class="desktop-copy font-bold">Design</strong>
           </p>
-
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <Link
-              href="/projects"
-              class="hero-primary group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[14px] font-bold transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:scale-105 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              See projects
-              <span class="group-hover:translate-x-1 transition-transform duration-300 ease-out">
-                →
-              </span>
-            </Link>
-
-            <Link
-              href="/contact"
-              class="hero-secondary inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 text-[14px] font-bold shadow-sm transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:scale-105 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              Say hi
-            </Link>
-          </div>
         </div>
 
         <div class="home-visual relative mt-6 flex w-full max-w-[315px] flex-col items-center justify-self-center gap-4 animate-window-in sm:flex-row lg:mt-0 lg:block lg:h-[409.293px] lg:w-[280px] lg:max-w-none lg:self-center">
@@ -67,12 +47,6 @@ export default component$(() => {
             <div class="hidden dark:block">
               <PhotoCard caption="˚˖𓍢ִ໋ 🦇 ✧˚.🔮⋆" rotate={-4} src="/images/twilight-sparkle.gif" />
             </div>
-          </div>
-
-          <div class="home-note z-20 transform transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-2 hover:-rotate-2 lg:absolute lg:left-[8px] lg:top-[366px]">
-            <StickyNote rotate={4}>
-              i'm a girl who feels <strong class="font-bold text-foreground">passionate</strong>
-            </StickyNote>
           </div>
         </div>
       </section>
@@ -86,12 +60,12 @@ export const head: DocumentHead = {
     {
       name: "description",
       content:
-        "Mac-style portfolio of Nisrina Zakiyah - System & Information Technology @ ITB. Cyber security, networking, DevOps, game dev, and design.",
+        "Mac-style portfolio of Nisrina Zakiyah - System & Information Technology @ ITB. Cyber security, networking, DevOps, game dev, and design",
     },
     { property: "og:title", content: "bellechillguy - Portfolio" },
     {
       property: "og:description",
-      content: "Cyber security, networking, DevOps, game dev, and design - by Nisrina Zakiyah.",
+      content: "Cyber security, networking, DevOps, game dev, and design - by Nisrina Zakiyah",
     },
   ],
 };

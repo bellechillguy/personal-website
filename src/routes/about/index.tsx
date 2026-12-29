@@ -15,13 +15,13 @@ export const head: DocumentHead = {
     {
       name: "description",
       content:
-        "About Nisrina Zakiyah (bellechillguy) - Information Systems & Technology student at ITB exploring security, networking, DevOps, game dev, and design.",
+        "About Nisrina Zakiyah (bellechillguy) - Information Systems & Technology student at ITB exploring security, networking, DevOps, game dev, and design",
     },
     { property: "og:title", content: "About - bellechillguy" },
     {
       property: "og:description",
       content:
-        "About Nisrina Zakiyah - ITB student exploring security, networking, DevOps, game dev, and design.",
+        "About Nisrina Zakiyah - ITB student exploring security, networking, DevOps, game dev, and design",
     },
   ],
 };

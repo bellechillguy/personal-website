@@ -5,7 +5,6 @@ export interface GalleryItem {
 
 export interface InterestLink {
   label: string;
-  note: string;
   url: string;
 }
 
@@ -18,13 +17,11 @@ export interface InterestsData {
 export const interests: InterestsData = {
   reading: {
     label: "Goodreads",
-    note: "curl up with a good book",
     url: "https://www.goodreads.com/user/show/180689618-belle/",
   },
 
   music: {
     label: "Apple Music",
-    note: "many playlists to share",
     url: "https://music.apple.com/profile/bellechillguy/",
   },
 

@@ -3,13 +3,6 @@ import { Link, routeLoader$, type DocumentHead } from "@builder.io/qwik-city";
 import { MacWindow } from "@/components/mac/MacWindow";
 import { getPost } from "@/data/blog";
 
-const dateFormatter = new Intl.DateTimeFormat("en", {
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
 export const usePost = routeLoader$(async (event) => {
   const post = await getPost(event.params.slug);
 
@@ -22,67 +15,74 @@ export const usePost = routeLoader$(async (event) => {
 
 export default component$(() => {
   const post = usePost();
-  const readingProgress = useSignal(0);
+  const progressBar = useSignal<HTMLDivElement>();
 
   useVisibleTask$(({ cleanup }) => {
-    const updateProgress = () => {
-      const article = document.querySelector<HTMLElement>(".blog-article");
-      if (!article) return;
+    const article = document.querySelector<HTMLElement>(".blog-article");
+    const bar = progressBar.value;
+    const fill = bar?.querySelector<HTMLElement>("span");
+    if (!article || !bar || !fill) return;
 
-      const articleTop = article.getBoundingClientRect().top + window.scrollY;
-      const articleEnd = articleTop + article.offsetHeight - window.innerHeight * 0.55;
-      const distance = Math.max(1, articleEnd - articleTop);
-      readingProgress.value = Math.min(1, Math.max(0, (window.scrollY - articleTop) / distance));
+    let articleTop = 0;
+    let scrollRange = 1;
+    let frame: number | null = null;
+
+    const updateProgress = () => {
+      frame = null;
+      const progress = Math.min(1, Math.max(0, (window.scrollY - articleTop) / scrollRange));
+      fill.style.transform = `scaleX(${progress})`;
+      bar.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
     };
 
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
+    const scheduleUpdate = () => {
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(updateProgress);
+    };
+
+    const measureArticle = () => {
+      articleTop = article.getBoundingClientRect().top + window.scrollY;
+      scrollRange = Math.max(1, article.offsetHeight - window.innerHeight * 0.55);
+      scheduleUpdate();
+    };
+
+    const observer = new ResizeObserver(measureArticle);
+    observer.observe(article);
+    measureArticle();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", measureArticle);
 
     cleanup(() => {
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", measureArticle);
+      observer.disconnect();
+      if (frame !== null) window.cancelAnimationFrame(frame);
     });
   });
 
   return (
     <>
       <div
+        ref={progressBar}
         class="blog-reading-progress"
         role="progressbar"
         aria-label="Article reading progress"
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-valuenow={Math.round(readingProgress.value * 100)}
+        aria-valuenow={0}
       >
-        <span aria-hidden="true" style={{ transform: `scaleX(${readingProgress.value})` }} />
+        <span aria-hidden="true" style={{ transform: "scaleX(0)" }} />
       </div>
 
-      <MacWindow
-        title={post.value.title}
-        subtitle={`${post.value.readingMinutes} min read`}
-        maxWidth="940px"
-        bodyClass="blog-post-window"
-      >
+      <MacWindow title={post.value.title} maxWidth="940px" bodyClass="blog-post-window">
         <div id="article-top" class="blog-post-shell">
           <nav class="blog-post-toolbar" aria-label="Blog navigation">
             <Link href="/blog" class="blog-back-link">
               <span aria-hidden="true">←</span>
               All articles
             </Link>
-            <span>{post.value.category}</span>
           </nav>
 
           <header class="blog-post-header">
-            <div class="blog-post-meta">
-              <span>{post.value.category}</span>
-              <time dateTime={post.value.date}>
-                {dateFormatter.format(new Date(post.value.date))}
-              </time>
-              <span aria-hidden="true">•</span>
-              <span>{post.value.readingMinutes} min read</span>
-            </div>
-
             <h1>{post.value.title}</h1>
             {post.value.hasExplicitExcerpt && <p>{post.value.excerpt}</p>}
           </header>
@@ -90,10 +90,6 @@ export default component$(() => {
           <article class="blog-article" dangerouslySetInnerHTML={post.value.htmlContent} />
 
           <footer class="blog-post-footer">
-            <div>
-              <p>That’s all for this note.</p>
-              <span>Thanks for reading ♡</span>
-            </div>
             <div class="blog-post-footer-actions">
               <Link href="/blog">More articles</Link>
               <a href="#article-top">Back to top ↑</a>

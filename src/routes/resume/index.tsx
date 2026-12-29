@@ -9,7 +9,6 @@ export default component$(() => {
         <div class="flex items-center justify-between gap-3 px-1 flex-wrap">
           <div>
             <h1 class="text-sm font-bold text-foreground">Nisrina Zakiyah</h1>
-            <p class="text-xs text-foreground/60 mt-0.5">Updated 2026</p>
           </div>
 
           <div class="flex items-center gap-2">
@@ -36,7 +35,7 @@ export default component$(() => {
         <div class="resume-pdf-shell rounded-2xl border border-border bg-[#d1d5db] p-2 shadow-[var(--sh-2)]">
           <div class="resume-pdf-viewport overflow-hidden rounded-xl border border-border bg-white">
             <iframe
-              src="/resume.pdf#page=1&view=FitH&zoom=page-width&toolbar=0&navpanes=0"
+              src="/resume.pdf#page=1&toolbar=0&navpanes=0"
               title="Resume PDF"
               class="resume-pdf-frame"
             />

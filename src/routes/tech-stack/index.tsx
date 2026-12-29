@@ -15,7 +15,7 @@ export const head: DocumentHead = {
     {
       name: "description",
       content:
-        "Tools and languages bellechillguy works with - across web, security, IoT, data, DevOps, game dev, and design.",
+        "Tools and languages Nisrina works with - across web, security, IoT, data, DevOps, game dev, and design",
     },
     { property: "og:title", content: "Tech Stack - bellechillguy" },
     {

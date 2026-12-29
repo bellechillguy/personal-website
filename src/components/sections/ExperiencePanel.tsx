@@ -2,6 +2,7 @@ import { component$ } from "@builder.io/qwik";
 import { experiences, type ExperienceEntry } from "@/data/experiences";
 
 const dotFor = {
+  Assistant: "#a78bfa",
   Education: "var(--color-accent-strong)",
   Certification: "var(--color-sticky-strong)",
   Organization: "#34d399",
@@ -95,7 +96,7 @@ export const ExperiencePanel = component$(() => {
                               <h3 class="font-display text-[15px] font-bold leading-tight text-foreground">
                                 {role.title}
                               </h3>
-                              <time class="text-[12px] font-medium tabular-nums text-foreground/50 before:content-['•'] before:mr-2 before:text-foreground/30">
+                              <time class="text-[12px] font-medium tabular-nums text-foreground/50 before:content-['-'] before:mr-2 before:text-foreground/30">
                                 {role.period}
                               </time>
                             </div>
@@ -123,7 +124,7 @@ export const ExperiencePanel = component$(() => {
                   </div>
                 ) : (
                   e.description && (
-                    <p class="mt-3 text-[14px] leading-relaxed text-foreground/75 max-w-2xl">
+                    <p class="mt-3 max-w-2xl whitespace-pre-line text-[14px] leading-relaxed text-foreground/75">
                       {e.description}
                     </p>
                   )

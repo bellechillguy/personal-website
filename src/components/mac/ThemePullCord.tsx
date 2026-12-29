@@ -52,10 +52,6 @@ export const ThemePullCord = component$(() => {
     theme.value = document.documentElement.classList.contains("dark") ? "dark" : "light";
   });
 
-  const triggerHaptic = $(() => {
-    window.navigator.vibrate?.(24);
-  });
-
   const changeTheme = $(async () => {
     if (isAnimating.value) return;
 
@@ -66,7 +62,6 @@ export const ThemePullCord = component$(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     isAnimating.value = true;
-    triggerHaptic();
     particleAsset.value = nextTheme === "light" ? PINKIE_MARK : TWILIGHT_MARK;
 
     // Finish the pull before snapping the cord back.
@@ -109,7 +104,6 @@ export const ThemePullCord = component$(() => {
         type="button"
         role="switch"
         class="theme-pull-cord"
-        data-pulling={isAnimating.value || isDragging.value ? "true" : "false"}
         data-dragging={isDragging.value ? "true" : "false"}
         data-armed={
           isDragging.value && pullDistance.value >= PULL_TRIGGER_DISTANCE ? "true" : "false"
@@ -120,7 +114,6 @@ export const ThemePullCord = component$(() => {
         aria-label={`Switch to ${theme.value === "dark" ? "light" : "dark"} mode`}
         aria-checked={theme.value === "dark"}
         aria-busy={isAnimating.value}
-        title={`Pull to switch to ${theme.value === "dark" ? "light" : "dark"} mode`}
         onClick$={handleClick}
         onPointerDown$={(event, element) => {
           if (isAnimating.value) return;
@@ -158,19 +151,9 @@ export const ThemePullCord = component$(() => {
           pullDistance.value = 0;
         }}
       >
-        <span class="theme-pull-cord__hint" aria-hidden="true">
-          {isAnimating.value
-            ? "Switching…"
-            : isDragging.value
-              ? pullDistance.value >= PULL_TRIGGER_DISTANCE
-                ? "Release"
-                : "Keep pulling"
-              : `Pull for ${theme.value === "dark" ? "light" : "dark"}`}
-        </span>
         <span class="theme-pull-cord__anchor" aria-hidden="true" />
         <span class="theme-pull-cord__line" aria-hidden="true" />
         <span class="theme-pull-cord__bead" aria-hidden="true">
-          <span class="theme-pull-cord__glint" />
           <img
             src={theme.value === "dark" ? TWILIGHT_MARK : PINKIE_MARK}
             alt=""

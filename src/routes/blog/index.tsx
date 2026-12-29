@@ -3,13 +3,6 @@ import { Link, routeLoader$, type DocumentHead } from "@builder.io/qwik-city";
 import { MacWindow } from "@/components/mac/MacWindow";
 import { getAllPosts } from "@/data/blog";
 
-const dateFormatter = new Intl.DateTimeFormat("en", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
 export const usePosts = routeLoader$(async () => {
   return getAllPosts();
 });
@@ -125,16 +118,10 @@ export default component$(() => {
               style={{ animationDelay: `${Math.min(index, 8) * 55}ms` }}
             >
               <article>
-                <div class="blog-card-meta">
-                  <span class="blog-card-category">{post.category}</span>
-                  <time dateTime={post.date}>{dateFormatter.format(new Date(post.date))}</time>
-                </div>
-
                 <h2>{post.title}</h2>
                 <p>{post.excerpt}</p>
 
                 <footer>
-                  <span>{post.readingMinutes} min read</span>
                   <span class="blog-card-arrow" aria-hidden="true">
                     Read <span>→</span>
                   </span>
@@ -147,7 +134,7 @@ export default component$(() => {
         <div class="blog-empty-state">
           <span aria-hidden="true">⌕</span>
           <h2>No matching notes</h2>
-          <p>Try another keyword or reset the selected topic.</p>
+          <p>Try another keyword or reset the selected topic</p>
           <button
             type="button"
             onClick$={() => {

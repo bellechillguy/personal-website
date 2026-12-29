@@ -12,7 +12,6 @@ export const SiteFooter = component$(() => {
               © {currentYear} <strong>bellechillguy</strong>
             </span>
           </p>
-          <p class="site-footer__note">Designed and built by Nisrina Zakiyah.</p>
         </div>
 
         <p class="site-footer__build">
@@ -20,11 +19,11 @@ export const SiteFooter = component$(() => {
           <a href="https://qwik.dev/" target="_blank" rel="noreferrer noopener">
             Qwik
           </a>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true"></span>
           <a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer noopener">
             TypeScript
           </a>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true"></span>
           <a href="https://vite.dev/" target="_blank" rel="noreferrer noopener">
             Vite
           </a>

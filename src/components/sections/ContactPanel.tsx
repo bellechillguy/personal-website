@@ -12,7 +12,6 @@ export const ContactPanel = component$(() => {
   return (
     <div class="contact-panel">
       <header class="contact-intro">
-        <p class="contact-intro__eyebrow">Contact Me</p>
         <h1>Let’s work together, pips!</h1>
       </header>
 

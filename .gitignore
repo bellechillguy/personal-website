@@ -57,3 +57,6 @@ convert-images.js
 
 # Local audit artifacts
 security-audit/
+
+# Python virtual environment
+.venv/

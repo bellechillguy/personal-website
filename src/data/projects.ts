@@ -18,7 +18,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: "AquaWatch",
-    blurb: "Drowning detection system using computer vision and IoT.",
+    blurb: "Drowning detection system using computer vision and IoT",
     image: aquawatchImage,
     tech: [
       "YOLOv26",
@@ -38,7 +38,7 @@ export const projects: Project[] = [
   },
   {
     title: "Moody",
-    blurb: "Full-stack mood tracker deployed on a Linux VPS via Cloudflare tunnel.",
+    blurb: "Full-stack mood tracker deployed on a Linux VPS via Cloudflare tunnel",
     image: moodyImage,
     tech: [
       "HTML",
@@ -57,7 +57,7 @@ export const projects: Project[] = [
   },
   {
     title: "SIMFASOR",
-    blurb: "MVC-based sports facility management and reservation system.",
+    blurb: "MVC-based sports facility management and reservation system",
     image: simfasorImage,
     tech: ["Java", "Maven", "MySQL"],
     link: "https://github.com/zal1zal/IF2050-2026-K01-G07-SIMFASOR",
@@ -65,7 +65,7 @@ export const projects: Project[] = [
   },
   {
     title: "NimonsCooked!",
-    blurb: "Multiplayer cooking game built with JavaFX, inspired by Overcooked.",
+    blurb: "Multiplayer cooking game built with JavaFX, inspired by Overcooked",
     image: nimonsCookedImage,
     tech: ["Java", "JavaFX"],
     link: "https://github.com/Nizreal/K01-E-Tugas-Besar-IF2010-Pemrograman-Berorientasi-Objek-STI",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
   },
   {
     title: "Rumah Sakit Nimons",
-    blurb: "Hospital management CLI in C with role-based access control.",
+    blurb: "Hospital management CLI in C with role-based access control",
     image: rumahSakitImage,
     tech: ["C"],
     link: "https://github.com/Labpro-22/if1210-tubes-2025-k03-e",
@@ -81,7 +81,7 @@ export const projects: Project[] = [
   },
   {
     title: "Graphic Design Portfolio",
-    blurb: "Collection of branding, illustration, and visual identity work.",
+    blurb: "Collection of branding, illustration, and visual identity work",
     image: graphicDesignImage,
     tech: ["Canva", "Figma", "Procreate"],
     link: "https://canva.link/ilitztq92lrp0ac",

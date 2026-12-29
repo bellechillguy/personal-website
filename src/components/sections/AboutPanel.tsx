@@ -42,13 +42,11 @@ export function AboutPanel() {
       <div class="order-3 w-full max-w-[576px] space-y-5 pl-1 md:w-[512px] lg:col-start-1 lg:row-start-2 lg:pt-9">
         <p class="text-justify text-[14px] leading-[24px] text-foreground/80 md:text-[16px] md:leading-[26px]">
           Hello, everyone! I'm <strong class="font-semibold text-foreground">Nisrina</strong>, a
-          System & Information Technology student at ITB. Most of my projects sit somewhere between
+          System & Information Technology student at ITB. Most of my projects are related to
           web development, backend infrastructure, and embedded hardware.
         </p>
-
         <p class="text-justify text-[14px] leading-[24px] text-foreground/80 md:text-[16px] md:leading-[26px]">
-          On campus, I work on robotic software control for Aksantara ITB and visual design for GIM
-          ITB. When I'm not coding, I'm usually playing CTFs, drawing, or reading.
+          I enjoy exploring new things and also breaking them, so that i can fix them and satisfy my curiosity and hyperfixation /ehe/.
         </p>
       </div>
     </div>

@@ -314,13 +314,3 @@ export function isTechIconName(name: string): name is TechIconName {
 export function getTechIcon(name: string) {
   return isTechIconName(name) ? iconMap[name] : undefined;
 }
-
-export function TechTagIcon({ name, ...props }: P & { name: string }) {
-  const TargetIcon = getTechIcon(name);
-
-  if (!TargetIcon) {
-    return <span className="w-2 h-2 rounded-full bg-foreground/40 block" aria-hidden />;
-  }
-
-  return <TargetIcon {...props} />;
-}

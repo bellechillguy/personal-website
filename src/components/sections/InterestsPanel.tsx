@@ -57,7 +57,6 @@ export const InterestsPanel = component$(() => {
 
       <section class="interests-photography animate-window-in" style={{ animationDelay: "150ms" }}>
         <div class="interests-heading flex items-center gap-3">
-          <div class="h-5 w-1.5 rounded-full bg-foreground/20" aria-hidden="true" />
           <h2 class="interest-section-title text-foreground">
             <span class="interest-section-initial">P</span>
             <span>hotography</span>
