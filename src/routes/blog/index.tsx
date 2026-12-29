@@ -45,12 +45,7 @@ export default component$(() => {
   });
 
   return (
-    <MacWindow
-      title="Blog"
-      subtitle={`${posts.value.length} notes & write-ups`}
-      maxWidth="980px"
-      bodyClass="blog-window-body"
-    >
+    <MacWindow title="blog/" maxWidth="980px" bodyClass="blog-window-body">
       <header class="blog-index-header">
         <div class="blog-index-heading">
           <h1 class="blog-index-title">
